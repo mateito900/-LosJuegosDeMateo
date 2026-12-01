@@ -1,0 +1,55 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LosJuegosDeMateo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111329;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:35px 15px;background:linear-gradient(120deg,#5635c9,#a13bd1)}
+h1{font-size:clamp(28px,6vw,48px);margin:10px}
+main{max-width:850px;margin:35px auto;padding:15px}
+input,button{padding:14px;border:0;border-radius:12px;font-size:16px}
+input{width:min(100%,300px);margin:10px}
+button{background:#7954ee;color:white;cursor:pointer;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin-top:25px}
+.game{background:#242747;padding:22px 10px;border-radius:16px}
+.game span{font-size:35px;display:block;margin-bottom:10px}
+#menu{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 LosJuegosDeMateo</h1>
+<p>¡Juega, diviértete y gana!</p>
+</header>
+<main>
+<section id="login">
+<h2>¿Cómo te llamas?</h2>
+<input id="name" maxlength="20" placeholder="Tu nombre de jugador">
+<br>
+<button onclick="entrar()">ENTRAR 🚀</button>
+</section>
+<section id="menu">
+<h2 id="welcome"></h2>
+<h3>Elige tu juego</h3>
+<div class="games">
+<div class="game"><span>⭕</span>3 en raya</div>
+<div class="game"><span>🕵️</span>El impostor</div>
+<div class="game"><span>🎨</span>Dibuja y adivina</div>
+<div class="game"><span>🚢</span>Hundir la flota</div>
+<div class="game"><span>🧠</span>Trivial</div>
+<div class="game"><span>♟️</span>Ajedrez</div>
+<div class="game"><span>🎲</span>Dados</div>
+<div class="game"><span>🔤</span>Palabras</div>
+</div>
+</section>
+</main>
+<script>
+function entrar(){
+const n=document.getElementById('name').value.trim();
+if(!n){alert('Escribe tu nombre');return}
+document.getElementById('login').style.display='none';
+document.getElementById('menu').style.display='block';
+document.getElementById('welcome').textContent='¡Hola, '+n+'!';
